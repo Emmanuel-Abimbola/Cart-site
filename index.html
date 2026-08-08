@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curated Essentials</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- FontAwesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="header-top-actions">
+        <button class="icon-btn" onclick="toggleWishlistModal()">
+          <i class="fa-solid fa-heart"></i> Wishlist (<span id="wishlist-badge"
+            >0</span
+          >)
+        </button>
+        <button class="icon-btn" onclick="toggleDarkMode()">
+          <i id="theme-icon" class="fa-solid fa-moon"></i> Theme
+        </button>
+      </div>
+      <h1>Curated Essentials</h1>
+      <p class="subtitle">Elevate Your Everyday Life</p>
+
+      <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search essentials..."
+          oninput="handleSearch()"
+        />
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Catalog Section -->
+      <section class="catalog-section">
+        <div class="catalog-header">
+          <h2>Explore Catalog</h2>
+          <div class="sort-container">
+            <select id="sort-select" onchange="handleSort()">
+              <option value="default">Sort by: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid">
+          <!-- Products will be injected here -->
+        </div>
+      </section>
+
+      <!-- Cart Section -->
+      <section class="cart-section">
+        <h2>Your Cart</h2>
+        <div id="cart-container">
+          <!-- Cart items will be injected here -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal-overlay" id="wishlist-modal">
+      <div class="modal-content wishlist-content">
+        <button class="close-modal-x" onclick="toggleWishlistModal()">
+          &times;
+        </button>
+        <h2>My Wishlist</h2>
+        <div id="wishlist-items-container">
+          <!-- Wishlist items will be injected here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick View Modal (With Image Carousel Support) -->
+    <div class="modal-overlay" id="quickview-modal">
+      <div class="modal-content quickview-content">
+        <button class="close-modal-x" onclick="closeQuickView()">
+          &times;
+        </button>
+        <div class="quickview-grid">
+          <div>
+            <div class="quickview-img-wrapper">
+              <img id="qv-img" src="" alt="Product View" />
+            </div>
+            <div class="qv-thumbnails" id="qv-thumbnails">
+              <!-- Thumbnails injected dynamically -->
+            </div>
+          </div>
+          <div class="quickview-details">
+            <h2 id="qv-title">Product Name</h2>
+            <div class="price" id="qv-price">$0.00</div>
+            <p class="qv-description" id="qv-desc">Description goes here...</p>
+            <div class="qv-specs-container">
+              <h4>Specifications</h4>
+              <ul id="qv-specs"></ul>
+            </div>
+            <button class="primary-btn" id="qv-add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Checkout / Success Modal (With Dynamic Form Support) -->
+    <div class="modal-overlay" id="checkout-modal">
+      <div
+        class="modal-content checkout-modal-content"
+        id="checkout-modal-body"
+      >
+        <!-- Checkout form or success confirmation injected dynamically -->
+      </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
