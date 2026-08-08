@@ -91,16 +91,28 @@ function showToast(message) {
     }, 2500);
 }
 
+// Load theme on startup
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    const themeIcon = document.getElementById('theme-icon');
+    if (savedTheme === 'dark') {
+        document.body.setAttribute('data-theme', 'dark');
+        if(themeIcon) themeIcon.className = 'fa-solid fa-sun';
+    }
+}
+
 function toggleDarkMode() {
     const body = document.body;
     const themeIcon = document.getElementById('theme-icon');
     if (body.getAttribute('data-theme') === 'dark') {
         body.removeAttribute('data-theme');
         themeIcon.className = 'fa-solid fa-moon';
+        localStorage.setItem('theme', 'light'); // Save light mode
         showToast('Switched to Light Mode');
     } else {
         body.setAttribute('data-theme', 'dark');
         themeIcon.className = 'fa-solid fa-sun';
+        localStorage.setItem('theme', 'dark'); // Save dark mode
         showToast('Switched to Dark Mode');
     }
 }
@@ -442,6 +454,7 @@ function closeModal() {
 }
 
 // Initial renders on load
+initTheme(); // Check local storage for theme
 document.getElementById('wishlist-badge').innerText = favorites.length;
 renderProducts();
 renderCart();
