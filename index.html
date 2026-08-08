@@ -19,6 +19,12 @@
   <body>
     <header>
       <div class="header-top-actions">
+        <button class="icon-btn" onclick="scrollToCart()">
+          <i class="fa-solid fa-cart-shopping"></i> Cart (<span
+            id="cart-header-badge"
+            >0</span
+          >)
+        </button>
         <button class="icon-btn" onclick="toggleWishlistModal()">
           <i class="fa-solid fa-heart"></i> Wishlist (<span id="wishlist-badge"
             >0</span
@@ -62,13 +68,25 @@
       </section>
 
       <!-- Cart Section -->
-      <section class="cart-section">
+      <section class="cart-section" id="cart-section">
         <h2>Your Cart</h2>
         <div id="cart-container">
           <!-- Cart items will be injected here -->
         </div>
       </section>
     </div>
+
+    <!-- Floating Mobile Cart Button -->
+    <button
+      class="mobile-floating-cart"
+      id="mobile-cart-btn"
+      onclick="scrollToCart()"
+    >
+      <i class="fa-solid fa-cart-shopping"></i> View Cart (<span
+        id="cart-float-badge"
+        >0</span
+      >)
+    </button>
 
     <!-- Wishlist Modal -->
     <div class="modal-overlay" id="wishlist-modal">
@@ -83,7 +101,7 @@
       </div>
     </div>
 
-    <!-- Quick View Modal (With Image Carousel Support) -->
+    <!-- Quick View Modal -->
     <div class="modal-overlay" id="quickview-modal">
       <div class="modal-content quickview-content">
         <button class="close-modal-x" onclick="closeQuickView()">
@@ -112,13 +130,13 @@
       </div>
     </div>
 
-    <!-- Checkout / Success Modal (With Dynamic Form Support) -->
+    <!-- Checkout Modal -->
     <div class="modal-overlay" id="checkout-modal">
       <div
         class="modal-content checkout-modal-content"
         id="checkout-modal-body"
       >
-        <!-- Checkout form or success confirmation injected dynamically -->
+        <!-- Checkout form injected dynamically -->
       </div>
     </div>
 

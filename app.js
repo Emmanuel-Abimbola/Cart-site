@@ -76,7 +76,6 @@ const products = [
 let cart = [];
 let favorites = [];
 
-// Toast Notification
 function showToast(message) {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
@@ -91,7 +90,6 @@ function showToast(message) {
     }, 2500);
 }
 
-// Dark Mode Toggle
 function toggleDarkMode() {
     const body = document.body;
     const themeIcon = document.getElementById('theme-icon');
@@ -106,7 +104,10 @@ function toggleDarkMode() {
     }
 }
 
-// Render Products with Filter and Sort
+function scrollToCart() {
+    document.getElementById('cart-section').scrollIntoView({ behavior: 'smooth' });
+}
+
 function renderProducts() {
     const grid = document.getElementById('product-grid');
     const filterText = document.getElementById('search-input').value.toLowerCase();
@@ -145,15 +146,14 @@ function renderProducts() {
     }).join('');
 }
 
-// function handleSearch() {
-//     renderProducts();
-// }
+function handleSearch() {
+    renderProducts();
+}
 
 function handleSort() {
     renderProducts();
 }
 
-// Wishlist Logic
 function toggleFavorite(id) {
     const product = products.find(p => p.id === id);
     if (favorites.includes(id)) {
@@ -197,7 +197,6 @@ function renderWishlistModal() {
     `).join('');
 }
 
-// Quick View Modal with Image Carousel
 function openQuickView(id) {
     const product = products.find(p => p.id === id);
     if (!product) return;
@@ -208,7 +207,6 @@ function openQuickView(id) {
     document.getElementById('qv-desc').innerText = product.desc;
     document.getElementById('qv-specs').innerHTML = product.specs.map(s => `<li>${s}</li>`).join('');
     
-    // Render Carousel Thumbnails
     const thumbContainer = document.getElementById('qv-thumbnails');
     thumbContainer.innerHTML = product.images.map((img, idx) => `
         <div class="qv-thumb ${idx === 0 ? 'active' : ''}" onclick="switchQuickViewImage('${img}', this)">
@@ -234,7 +232,6 @@ function closeQuickView() {
     document.getElementById('quickview-modal').style.display = 'none';
 }
 
-// Estimated Delivery Date Counter Generator
 function getEstimatedDelivery() {
     const today = new Date();
     const start = new Date(today);
@@ -246,11 +243,18 @@ function getEstimatedDelivery() {
     return `${start.toLocaleDateString('en-US', options)} - ${end.toLocaleDateString('en-US', options)}`;
 }
 
-// Render Cart
+function updateCartBadges() {
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cart-header-badge').innerText = totalQty;
+    document.getElementById('cart-float-badge').innerText = totalQty;
+}
+
 function renderCart() {
     const container = document.getElementById('cart-container');
     const existingList = document.querySelector('.cart-items-list');
     const scrollPosition = existingList ? existingList.scrollTop : 0;
+
+    updateCartBadges();
 
     if (cart.length === 0) {
         container.innerHTML = `
@@ -317,7 +321,6 @@ function renderCart() {
     }
 }
 
-// Cart Management Actions
 function addToCart(id) {
     const product = products.find(p => p.id === id);
     const existing = cart.find(item => item.id === id);
@@ -350,7 +353,6 @@ function removeFromCart(id) {
     renderCart();
 }
 
-// Detailed Checkout Flow Action
 function proceedCheckout() {
     if (cart.length === 0) return;
     const modal = document.getElementById('checkout-modal');
@@ -359,6 +361,7 @@ function proceedCheckout() {
     let subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
     modalBody.innerHTML = `
+        <button class="close-modal-x" onclick="closeCheckoutModal()">&times;</button>
         <h2>Checkout Details</h2>
         <p>Please enter your shipping and payment info to complete your order.</p>
         <form id="checkout-form" class="checkout-form" onsubmit="submitOrder(event)">
@@ -401,6 +404,10 @@ function proceedCheckout() {
     modal.style.display = 'flex';
 }
 
+function closeCheckoutModal() {
+    document.getElementById('checkout-modal').style.display = 'none';
+}
+
 function submitOrder(event) {
     event.preventDefault();
     const modalBody = document.getElementById('checkout-modal-body');
@@ -420,6 +427,5 @@ function closeModal() {
     renderCart();
 }
 
-// Initial Loads
 renderProducts();
 renderCart();
