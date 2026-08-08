@@ -73,8 +73,9 @@ const products = [
     }
 ];
 
-let cart = [];
-let favorites = [];
+// Load saved data from localStorage or default to empty arrays
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
 
 function showToast(message) {
     const container = document.getElementById('toast-container');
@@ -163,6 +164,10 @@ function toggleFavorite(id) {
         favorites.push(id);
         showToast(`Added ${product.name} to wishlist`);
     }
+    
+    // Save to localStorage
+    localStorage.setItem('favorites', JSON.stringify(favorites));
+
     document.getElementById('wishlist-badge').innerText = favorites.length;
     renderProducts();
     renderWishlistModal();
@@ -241,6 +246,11 @@ function getEstimatedDelivery() {
 
     const options = { month: 'short', day: 'numeric' };
     return `${start.toLocaleDateString('en-US', options)} - ${end.toLocaleDateString('en-US', options)}`;
+}
+
+function saveCartState() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartBadges();
 }
 
 function updateCartBadges() {
@@ -331,6 +341,7 @@ function addToCart(id) {
         cart.push({ ...product, qty: 1 });
     }
     showToast(`Added ${product.name} to cart`);
+    saveCartState();
     renderCart();
 }
 
@@ -343,6 +354,7 @@ function updateQty(id, change) {
         cart = cart.filter(i => i.id !== id);
         showToast(`Removed item from cart`);
     }
+    saveCartState();
     renderCart();
 }
 
@@ -350,6 +362,7 @@ function removeFromCart(id) {
     const item = cart.find(i => i.id === id);
     cart = cart.filter(item => item.id !== id);
     if (item) showToast(`Removed ${item.name} from cart`);
+    saveCartState();
     renderCart();
 }
 
@@ -424,8 +437,11 @@ function submitOrder(event) {
 function closeModal() {
     document.getElementById('checkout-modal').style.display = 'none';
     cart = [];
+    saveCartState();
     renderCart();
 }
 
+// Initial renders on load
+document.getElementById('wishlist-badge').innerText = favorites.length;
 renderProducts();
 renderCart();
