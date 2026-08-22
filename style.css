@@ -752,3 +752,112 @@ button.primary-btn:hover {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+/* ==========================================================================
+   SPECIFIC RESPONSIVE OVERRIDES
+   ========================================================================== */
+
+/* Nest Hub (1024x600) Short Height Display Specific Rule */
+@media (min-width: 900px) and (max-width: 1024px) and (max-height: 650px) {
+    body {
+        padding: 16px 16px 40px 16px;
+    }
+
+    header {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+    }
+
+    .header-top-actions {
+        position: static;
+        margin-bottom: 0;
+        order: 3;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+        margin-bottom: 0;
+        text-align: left;
+    }
+
+    header .subtitle {
+        display: none;
+    }
+
+    .search-container {
+        margin: 0;
+        flex: 1;
+        max-width: 380px;
+        order: 2;
+    }
+
+    .card-img-wrapper {
+        height: 130px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 14px;
+    }
+
+    .modal-content {
+        max-height: 85vh;
+        padding: 16px;
+    }
+
+    .quickview-img-wrapper {
+        height: 150px;
+    }
+}
+
+/* Mobile Single Column Viewport Override */
+@media (max-width: 600px) {
+    body {
+        padding: 16px 12px 80px 12px;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .product-card {
+        padding: 14px;
+    }
+
+    .card-img-wrapper {
+        height: 220px;
+    }
+
+    .catalog-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .sort-container {
+        width: 100%;
+    }
+
+    .sort-container select {
+        width: 100%;
+    }
+
+    .toast-container {
+        right: 12px;
+        left: 12px;
+        bottom: 80px;
+    }
+
+    .toast {
+        justify-content: center;
+    }
+}
