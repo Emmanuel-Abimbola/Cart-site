@@ -392,34 +392,37 @@ function proceedCheckout() {
         <form id="checkout-form" class="checkout-form" onsubmit="submitOrder(event)">
             <div class="form-group">
                 <label>Full Name</label>
-                <input type="text" id="chk-name" placeholder="John Doe" required>
+                <input type="text" id="chk-name" placeholder="John Doe" required minlength="2">
             </div>
             <div class="form-group">
                 <label>Street Address</label>
-                <input type="text" id="chk-address" placeholder="123 Essentials Lane" required>
+                <input type="text" id="chk-address" placeholder="123 Essentials Lane" required minlength="5">
             </div>
             <div class="form-row">
                 <div class="form-group">
                     <label>City</label>
-                    <input type="text" id="chk-city" placeholder="New York" required>
+                    <input type="text" id="chk-city" placeholder="New York" required minlength="2">
                 </div>
                 <div class="form-group">
                     <label>Postal Code</label>
-                    <input type="text" id="chk-zip" placeholder="10001" required>
+                    <input type="text" id="chk-zip" placeholder="10001" maxlength="5" oninput="this.value=this.value.replace(/\\D/g,'')" pattern="\\d{5}" title="Must be exactly 5 digits" required>
                 </div>
             </div>
             <div class="form-group">
                 <label>Card Number</label>
-                <input type="text" id="chk-card" placeholder="4242 4242 4242 4242" maxlength="19" required>
+                <!-- Auto-formats 4-digit spaces as you type -->
+                <input type="text" id="chk-card" placeholder="4242 4242 4242 4242" maxlength="19" oninput="this.value=this.value.replace(/\\D/g,'').replace(/(\\d{4})/g, '$1 ').trim()" pattern="\\d{4} \\d{4} \\d{4} \\d{4}" title="Must be 16 digits formatted as XXXX XXXX XXXX XXXX" required>
             </div>
             <div class="form-row">
                 <div class="form-group">
                     <label>Expiry Date</label>
-                    <input type="text" id="chk-exp" placeholder="MM/YY" maxlength="5" required>
+                    <!-- Auto-formats MM/YY slash as you type -->
+                    <input type="text" id="chk-exp" placeholder="MM/YY" maxlength="5" oninput="this.value=this.value.replace(/\\D/g,'').replace(/^(\\d{2})(\\d)/,'$1/$2')" pattern="(0[1-9]|1[0-2])\\/\\d{2}" title="Format: MM/YY (e.g., 08/28)" required>
                 </div>
                 <div class="form-group">
                     <label>CVV</label>
-                    <input type="password" id="chk-cvv" placeholder="123" maxlength="4" required>
+                    <!-- Strictly 3 digits -->
+                    <input type="password" id="chk-cvv" placeholder="123" maxlength="3" oninput="this.value=this.value.replace(/\\D/g,'')" pattern="\\d{3}" title="Must be exactly 3 digits" required>
                 </div>
             </div>
             <button type="submit" class="modal-btn" style="margin-top: 10px;">Complete Order ($${subtotal.toFixed(2)})</button>
@@ -433,14 +436,26 @@ function closeCheckoutModal() {
     document.getElementById('checkout-modal').style.display = 'none';
 }
 
+// Prevents XSS attacks by escaping potential script tags
+function sanitizeInput(str) {
+    const temp = document.createElement('div');
+    temp.textContent = str;
+    return temp.innerHTML;
+}
+
 function submitOrder(event) {
-    event.preventDefault();
+    event.preventDefault(); // Stop default form reload
+
+    // Grab values safely (browser HTML already validated format, numbers & lengths!)
+    const name = sanitizeInput(document.getElementById('chk-name').value.trim());
     const modalBody = document.getElementById('checkout-modal-body');
     const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
 
+    // Display confirmation screen
     modalBody.innerHTML = `
         <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
         <h2>Order Confirmed</h2>
+        <p>Thank you for your order, <strong>${name}</strong>!</p>
         <p id="modal-text">Successfully placed order for ${totalItems} item(s). Estimated arrival by ${getEstimatedDelivery()}.</p>
         <button class="modal-btn" onclick="closeModal()">Continue Shopping</button>
     `;
